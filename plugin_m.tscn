@@ -1,0 +1,310 @@
+[gd_scene load_steps=2 format=3 uid="uid://gdasstpanelm1"]
+
+[ext_resource type="Script" uid="uid://bcsno5fu6kh77" path="res://addons/godotassistant/plugin_m.gd" id="1_v7q5k"]
+
+[node name="Control" type="Control" node_paths=PackedStringArray("model_dropdown", "relay_status_label", "gdscript_output", "gdscript_output_copy", "gdscript_output_clear", "gdscript_output_save", "gdscript_output_saveas", "gdscript_input", "gdscript_input_open", "gdscript_input_copy", "gdscript_input_clear", "gdscript_input_run", "scene_output", "scene_output_copy", "scene_output_clear", "scene_output_save", "scene_output_saveas", "scene_input", "scene_input_open", "scene_input_copy", "scene_input_clear", "scene_input_run", "chat_output", "chat_input", "chat_input_open", "chat_input_copy", "chat_input_clear", "chat_input_run")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_v7q5k")
+model_dropdown = NodePath("VBoxContainer/TopBar/ModelDropdown")
+relay_status_label = NodePath("VBoxContainer/TopBar/RelayStatus")
+gdscript_output = NodePath("VBoxContainer/TabContainer/GdScript/HBoxContainer/output/TextEdit")
+gdscript_output_copy = NodePath("VBoxContainer/TabContainer/GdScript/HBoxContainer/output/BtnRow/copy")
+gdscript_output_clear = NodePath("VBoxContainer/TabContainer/GdScript/HBoxContainer/output/BtnRow/clear")
+gdscript_output_save = NodePath("VBoxContainer/TabContainer/GdScript/HBoxContainer/output/BtnRow/save")
+gdscript_output_saveas = NodePath("VBoxContainer/TabContainer/GdScript/HBoxContainer/output/BtnRow/saveas")
+gdscript_input = NodePath("VBoxContainer/TabContainer/GdScript/HBoxContainer/input/TextEdit")
+gdscript_input_open = NodePath("VBoxContainer/TabContainer/GdScript/HBoxContainer/input/BtnRow/open")
+gdscript_input_copy = NodePath("VBoxContainer/TabContainer/GdScript/HBoxContainer/input/BtnRow/copy")
+gdscript_input_clear = NodePath("VBoxContainer/TabContainer/GdScript/HBoxContainer/input/BtnRow/clear")
+gdscript_input_run = NodePath("VBoxContainer/TabContainer/GdScript/HBoxContainer/input/BtnRow/Run")
+scene_output = NodePath("VBoxContainer/TabContainer/SceneGenerator/HBoxContainer/output/TextEdit")
+scene_output_copy = NodePath("VBoxContainer/TabContainer/SceneGenerator/HBoxContainer/output/BtnRow/copy")
+scene_output_clear = NodePath("VBoxContainer/TabContainer/SceneGenerator/HBoxContainer/output/BtnRow/clear")
+scene_output_save = NodePath("VBoxContainer/TabContainer/SceneGenerator/HBoxContainer/output/BtnRow/save")
+scene_output_saveas = NodePath("VBoxContainer/TabContainer/SceneGenerator/HBoxContainer/output/BtnRow/saveas")
+scene_input = NodePath("VBoxContainer/TabContainer/SceneGenerator/HBoxContainer/input/TextEdit")
+scene_input_open = NodePath("VBoxContainer/TabContainer/SceneGenerator/HBoxContainer/input/BtnRow/open")
+scene_input_copy = NodePath("VBoxContainer/TabContainer/SceneGenerator/HBoxContainer/input/BtnRow/copy")
+scene_input_clear = NodePath("VBoxContainer/TabContainer/SceneGenerator/HBoxContainer/input/BtnRow/clear")
+scene_input_run = NodePath("VBoxContainer/TabContainer/SceneGenerator/HBoxContainer/input/BtnRow/Run")
+chat_output = NodePath("VBoxContainer/TabContainer/ChatAssistant/HBoxContainer/output/TextEdit")
+chat_input = NodePath("VBoxContainer/TabContainer/ChatAssistant/HBoxContainer/input/TextEdit")
+chat_input_open = NodePath("VBoxContainer/TabContainer/ChatAssistant/HBoxContainer/input/BtnRow/open")
+chat_input_copy = NodePath("VBoxContainer/TabContainer/ChatAssistant/HBoxContainer/input/BtnRow/copy")
+chat_input_clear = NodePath("VBoxContainer/TabContainer/ChatAssistant/HBoxContainer/input/BtnRow/clear")
+chat_input_run = NodePath("VBoxContainer/TabContainer/ChatAssistant/HBoxContainer/input/BtnRow/Run")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+add_theme_constant_override("separation") = 4
+
+[node name="TitleLabel" type="Label" parent="VBoxContainer"]
+layout_mode = 2
+text = "Godot AI Assistant  ·  Tools → Godot Assistant  ·  Use bottom panel 'AI Assistant' to switch mode"
+horizontal_alignment = 1
+add_theme_color_override("font_color") = Color(0.6, 0.6, 0.6, 1)
+
+[node name="TopBar" type="HBoxContainer" parent="VBoxContainer"]
+layout_mode = 2
+add_theme_constant_override("separation") = 8
+
+[node name="ModelLabel" type="Label" parent="VBoxContainer/TopBar"]
+layout_mode = 2
+text = "Model:"
+
+[node name="ModelDropdown" type="OptionButton" parent="VBoxContainer/TopBar"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="RelayStatus" type="Label" parent="VBoxContainer/TopBar"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "⚫ Initializing..."
+clip_text = true
+
+[node name="HSep" type="HSeparator" parent="VBoxContainer"]
+layout_mode = 2
+
+[node name="TabContainer" type="TabContainer" parent="VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+current_tab = 0
+
+[node name="GdScript" type="VBoxContainer" parent="VBoxContainer/TabContainer"]
+layout_mode = 2
+metadata/_tab_index = 0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/TabContainer/GdScript"]
+layout_mode = 2
+size_flags_vertical = 3
+add_theme_constant_override("separation") = 6
+
+[node name="output" type="VBoxContainer" parent="VBoxContainer/TabContainer/GdScript/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="OutputLabel" type="Label" parent="VBoxContainer/TabContainer/GdScript/HBoxContainer/output"]
+layout_mode = 2
+text = "Output (generated GDScript)"
+
+[node name="BtnRow" type="HBoxContainer" parent="VBoxContainer/TabContainer/GdScript/HBoxContainer/output"]
+layout_mode = 2
+
+[node name="copy" type="Button" parent="VBoxContainer/TabContainer/GdScript/HBoxContainer/output/BtnRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Copy"
+
+[node name="clear" type="Button" parent="VBoxContainer/TabContainer/GdScript/HBoxContainer/output/BtnRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Clear"
+
+[node name="save" type="Button" parent="VBoxContainer/TabContainer/GdScript/HBoxContainer/output/BtnRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Save"
+
+[node name="saveas" type="Button" parent="VBoxContainer/TabContainer/GdScript/HBoxContainer/output/BtnRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Save As"
+
+[node name="TextEdit" type="TextEdit" parent="VBoxContainer/TabContainer/GdScript/HBoxContainer/output"]
+layout_mode = 2
+size_flags_vertical = 3
+custom_minimum_size = Vector2(0, 400)
+wrap_mode = 1
+
+[node name="input" type="VBoxContainer" parent="VBoxContainer/TabContainer/GdScript/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="InputLabel" type="Label" parent="VBoxContainer/TabContainer/GdScript/HBoxContainer/input"]
+layout_mode = 2
+text = "Prompt  (describe what you want, or paste a script to modify)"
+
+[node name="TextEdit" type="TextEdit" parent="VBoxContainer/TabContainer/GdScript/HBoxContainer/input"]
+layout_mode = 2
+size_flags_vertical = 3
+custom_minimum_size = Vector2(0, 300)
+placeholder_text = "e.g. Create a player controller with WASD movement and jump..."
+
+[node name="BtnRow" type="HBoxContainer" parent="VBoxContainer/TabContainer/GdScript/HBoxContainer/input"]
+layout_mode = 2
+
+[node name="open" type="Button" parent="VBoxContainer/TabContainer/GdScript/HBoxContainer/input/BtnRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Open File"
+
+[node name="copy" type="Button" parent="VBoxContainer/TabContainer/GdScript/HBoxContainer/input/BtnRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Copy"
+
+[node name="clear" type="Button" parent="VBoxContainer/TabContainer/GdScript/HBoxContainer/input/BtnRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Clear"
+
+[node name="Run" type="Button" parent="VBoxContainer/TabContainer/GdScript/HBoxContainer/input/BtnRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "▶ Generate"
+
+[node name="SceneGenerator" type="VBoxContainer" parent="VBoxContainer/TabContainer"]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/TabContainer/SceneGenerator"]
+layout_mode = 2
+size_flags_vertical = 3
+add_theme_constant_override("separation") = 6
+
+[node name="output" type="VBoxContainer" parent="VBoxContainer/TabContainer/SceneGenerator/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="OutputLabel" type="Label" parent="VBoxContainer/TabContainer/SceneGenerator/HBoxContainer/output"]
+layout_mode = 2
+text = "Output (generated .tscn)"
+
+[node name="BtnRow" type="HBoxContainer" parent="VBoxContainer/TabContainer/SceneGenerator/HBoxContainer/output"]
+layout_mode = 2
+
+[node name="copy" type="Button" parent="VBoxContainer/TabContainer/SceneGenerator/HBoxContainer/output/BtnRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Copy"
+
+[node name="clear" type="Button" parent="VBoxContainer/TabContainer/SceneGenerator/HBoxContainer/output/BtnRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Clear"
+
+[node name="save" type="Button" parent="VBoxContainer/TabContainer/SceneGenerator/HBoxContainer/output/BtnRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Save"
+
+[node name="saveas" type="Button" parent="VBoxContainer/TabContainer/SceneGenerator/HBoxContainer/output/BtnRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Save As"
+
+[node name="TextEdit" type="TextEdit" parent="VBoxContainer/TabContainer/SceneGenerator/HBoxContainer/output"]
+layout_mode = 2
+size_flags_vertical = 3
+custom_minimum_size = Vector2(0, 400)
+wrap_mode = 1
+
+[node name="input" type="VBoxContainer" parent="VBoxContainer/TabContainer/SceneGenerator/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="InputLabel" type="Label" parent="VBoxContainer/TabContainer/SceneGenerator/HBoxContainer/input"]
+layout_mode = 2
+text = "Prompt  (describe the scene structure you want)"
+
+[node name="TextEdit" type="TextEdit" parent="VBoxContainer/TabContainer/SceneGenerator/HBoxContainer/input"]
+layout_mode = 2
+size_flags_vertical = 3
+custom_minimum_size = Vector2(0, 300)
+placeholder_text = "e.g. A VBoxContainer with a Label, TextEdit input and a Run button..."
+
+[node name="BtnRow" type="HBoxContainer" parent="VBoxContainer/TabContainer/SceneGenerator/HBoxContainer/input"]
+layout_mode = 2
+
+[node name="open" type="Button" parent="VBoxContainer/TabContainer/SceneGenerator/HBoxContainer/input/BtnRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Open File"
+
+[node name="copy" type="Button" parent="VBoxContainer/TabContainer/SceneGenerator/HBoxContainer/input/BtnRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Copy"
+
+[node name="clear" type="Button" parent="VBoxContainer/TabContainer/SceneGenerator/HBoxContainer/input/BtnRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Clear"
+
+[node name="Run" type="Button" parent="VBoxContainer/TabContainer/SceneGenerator/HBoxContainer/input/BtnRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "▶ Generate"
+
+[node name="ChatAssistant" type="VBoxContainer" parent="VBoxContainer/TabContainer"]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/TabContainer/ChatAssistant"]
+layout_mode = 2
+size_flags_vertical = 3
+add_theme_constant_override("separation") = 6
+
+[node name="output" type="VBoxContainer" parent="VBoxContainer/TabContainer/ChatAssistant/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="OutputLabel" type="Label" parent="VBoxContainer/TabContainer/ChatAssistant/HBoxContainer/output"]
+layout_mode = 2
+text = "Conversation"
+
+[node name="TextEdit" type="TextEdit" parent="VBoxContainer/TabContainer/ChatAssistant/HBoxContainer/output"]
+layout_mode = 2
+size_flags_vertical = 3
+custom_minimum_size = Vector2(0, 360)
+editable = false
+wrap_mode = 1
+
+[node name="input" type="VBoxContainer" parent="VBoxContainer/TabContainer/ChatAssistant/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="InputLabel" type="Label" parent="VBoxContainer/TabContainer/ChatAssistant/HBoxContainer/input"]
+layout_mode = 2
+text = "Your message"
+
+[node name="TextEdit" type="TextEdit" parent="VBoxContainer/TabContainer/ChatAssistant/HBoxContainer/input"]
+layout_mode = 2
+size_flags_vertical = 3
+custom_minimum_size = Vector2(0, 300)
+placeholder_text = "Ask anything about Godot 4..."
+
+[node name="BtnRow" type="HBoxContainer" parent="VBoxContainer/TabContainer/ChatAssistant/HBoxContainer/input"]
+layout_mode = 2
+
+[node name="open" type="Button" parent="VBoxContainer/TabContainer/ChatAssistant/HBoxContainer/input/BtnRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Attach File"
+
+[node name="copy" type="Button" parent="VBoxContainer/TabContainer/ChatAssistant/HBoxContainer/input/BtnRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Copy"
+
+[node name="clear" type="Button" parent="VBoxContainer/TabContainer/ChatAssistant/HBoxContainer/input/BtnRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Clear"
+
+[node name="Run" type="Button" parent="VBoxContainer/TabContainer/ChatAssistant/HBoxContainer/input/BtnRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "▶ Send"
