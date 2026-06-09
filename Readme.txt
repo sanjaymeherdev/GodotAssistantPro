@@ -1,6 +1,3 @@
-Here's a comprehensive `README.md` for your Godot Assistant plugin:
-
-```markdown
 # 🎮 Godot Assistant Pro
 
 An AI-powered assistant for Godot 4 that generates GDScript code and TSCN scene files using state-of-the-art LLMs.
